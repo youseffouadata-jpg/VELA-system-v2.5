@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#082B63" />
+  <title>VELA Management System</title>
+  <link rel="icon" type="image/png" href="assets/vela-mark.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="loginView" class="login-view">
+    <div class="login-card">
+      <img class="login-logo" src="assets/vela-logo.png" alt="VELA" />
+      <h1 class="sr-only" data-company-name>VELA</h1>
+      <p class="login-subtitle" data-company-subtitle>إنشاء وصيانة حمامات السباحة</p>
+      <div class="ksa-pill" id="editionPill">VELA • Business Management</div>
+      <form id="loginForm">
+        <label id="loginEmailLabel">البريد الإلكتروني</label>
+        <input id="loginEmail" type="email" autocomplete="username" required />
+        <label id="loginPasswordLabel">كلمة المرور</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required />
+        <button class="primary full" id="loginButton" type="submit">تسجيل الدخول</button>
+        <button class="ghost full" id="exportLocalBackup" type="button">تنزيل بيانات المتصفح القديمة</button>
+        <small id="demoAccountText">استخدمي حساب المستخدم الذي أنشأتِه في Supabase</small>
+      </form>
+    </div>
+  </section>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo-card"><img src="assets/vela-mark.png" alt="VELA" /></div>
+        <div class="brand-text"><strong data-company-name>VELA</strong><span id="brandSystemText">نظام الإدارة والتشغيل</span></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="danger-outline">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn">☰</button>
+        <div><h2 id="pageTitle">لوحة التحكم</h2><p id="todayText"></p></div>
+        <div class="currency-chip"><b id="currencySymbolChip">ر.س</b><span id="currencyNameChip">ريال سعودي</span></div>
+        <div class="user-chip"><span id="adminText">مدير النظام</span><b>AD</b></div>
+      </header>
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
