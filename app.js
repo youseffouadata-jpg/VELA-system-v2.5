@@ -222,7 +222,6 @@ function applyLanguage(){
   document.getElementById('loginEmailLabel').textContent=L('البريد الإلكتروني','Email');
   document.getElementById('loginPasswordLabel').textContent=L('كلمة المرور','Password');
   document.getElementById('loginButton').textContent=L('تسجيل الدخول','Sign in');
-  document.getElementById('demoAccountText').textContent=L('استخدمي حساب المستخدم الذي أنشأتِه في Supabase','Sign in with a user account created in Supabase');
   document.getElementById('brandSystemText').textContent=L('نظام الإدارة والتشغيل','Management & Operations System');
   document.getElementById('logoutBtn').textContent=L('تسجيل الخروج','Sign out');
   document.getElementById('adminText').textContent=L('مدير النظام','System Admin');
@@ -253,13 +252,6 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
   }catch(error){toast(error.message.includes('Invalid login credentials')?L('بيانات الدخول غير صحيحة','Invalid login details'):error.message)}
   finally{button.disabled=false}
 });
-document.getElementById('exportLocalBackup').onclick=()=>{
-  try{
-    const raw=localStorage.getItem(STORAGE_KEY);if(!raw){toast(L('لا توجد بيانات محلية محفوظة في هذا المتصفح','No local data was found in this browser'));return}
-    const parsed=JSON.parse(raw),blob=new Blob([JSON.stringify(parsed,null,2)],{type:'application/json'}),link=document.createElement('a');
-    link.href=URL.createObjectURL(blob);link.download=`VELA-local-backup-${todayISO()}.json`;link.click();URL.revokeObjectURL(link.href);
-  }catch{toast(L('تعذر قراءة البيانات المحلية من هذا المتصفح','Could not read local browser data'))}
-};
 document.getElementById('logoutBtn').onclick=async()=>{try{if(currentSession)await supabaseFetch('/auth/v1/logout',{method:'POST'})}catch{}currentSession=null;localStorage.removeItem(SESSION_KEY);showLogin()};
 document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
 
